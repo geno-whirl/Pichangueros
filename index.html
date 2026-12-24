@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Pichangueros</title>
+<meta name="claude:search" content="Un juego de penales en pixel art con aire de historieta. Los Pichangueros, un equipo de chicos de camiseta roja, juegan una copa de cinco rondas: patean, atajan y cuentan su historia en viñetas. Rock original de 16 bits y modo para dos jugadores. Fútbol retro, penales, arcade, cómic.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Barlow+Semi+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root { color-scheme: dark; --ink: #1b0f24; --red: #e82c3c; --blue: #2448b4; --navy: #1c2458; --sun: #ffe050; }
+* { box-sizing: border-box; min-width: 0; }
+html, body { height: 100%; }
+body { margin: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; color: #fff; font: 600 16px/1.4 "Barlow Semi Condensed", "Arial Narrow", sans-serif; overflow: hidden;
+  background: radial-gradient(circle at 50% 50%, rgb(0 0 0 / .16) 27%, transparent 30%) 0 0 / 14px 14px, linear-gradient(174deg, var(--blue) 58%, #fff 58.2% 61%, var(--red) 61.2%); }
+#stage { margin: 14px 14px 10px; display: grid; place-items: center; overflow: hidden; }
+#frame { position: relative; outline: 5px solid var(--ink); outline-offset: -1px; background: var(--ink); }
+#game { display: block; width: 100%; height: 100%; touch-action: none; image-rendering: pixelated; }
+#game:focus { outline: none; }
+.tv #frame::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, transparent 0 calc(var(--line) * .62), rgb(10 10 40 / .32) calc(var(--line) * .62) var(--line)), radial-gradient(ellipse at center, transparent 62%, rgb(10 10 40 / .5)); }
+footer { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 0 16px 12px; }
+h1 { margin: 0; font: 400 20px/1 Bungee, Impact, sans-serif; }
+footer p { margin: 0; flex: 1 1 260px; }
+button { font: inherit; min-height: 44px; padding: 0 14px; border: 3px solid var(--ink); border-radius: 0; background: #fff; color: var(--ink); cursor: pointer; }
+button:hover { background: var(--sun); }
+button:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+#touch { display: none; }
+#touch button { user-select: none; -webkit-user-select: none; touch-action: none; padding: 0; }
+#pad { display: grid; grid-template: repeat(3, 48px) / repeat(3, 52px); }
+#pad button { background: var(--navy); color: #fff; font-size: 20px; }
+#pad button span { display: inline-block; pointer-events: none; }
+#pad button:is([data-k=ul], [data-k=ur], [data-k=dl], [data-k=dr]) { background: #2c3c88; font-size: 16px; }
+#pad button.on { background: var(--sun); color: var(--ink); }
+#pad [data-k=ul] { grid-area: 1 / 1; } #pad [data-k=u] { grid-area: 1 / 2; } #pad [data-k=ur] { grid-area: 1 / 3; } #pad [data-k=l] { grid-area: 2 / 1; } #pad [data-k=r] { grid-area: 2 / 3; } #pad [data-k=dl] { grid-area: 3 / 1; } #pad [data-k=d] { grid-area: 3 / 2; } #pad [data-k=dr] { grid-area: 3 / 3; }
+#pad [data-k=r] span { rotate: 90deg; } #pad [data-k=d] span { rotate: 180deg; } #pad [data-k=l] span { rotate: 270deg; }
+#pad button:is([data-k=ul], [data-k=ur], [data-k=dl], [data-k=dr]) span { width: 15px; height: 15px; background: currentColor; color: inherit; font-size: 0; vertical-align: middle; clip-path: polygon(0 0, 100% 0, 0 100%); }
+#pad [data-k=ur] span { rotate: 90deg; } #pad [data-k=dr] span { rotate: 180deg; } #pad [data-k=dl] span { rotate: 270deg; }
+#acts { display: flex; align-items: flex-end; gap: 10px; }
+#kick, #curve { border-radius: 50%; }
+#kick { width: 108px; height: 108px; background: var(--sun); font: 400 20px/1 Bungee, Impact, sans-serif; }
+#curve { width: 72px; height: 72px; background: #fff; font-size: 15px; }
+#curve[aria-pressed=true] { background: var(--ink); color: var(--sun); border-color: var(--sun); }
+@media (pointer: coarse) { #touch { display: flex; align-items: center; width: 100%; justify-content: space-between; } footer p { display: none; } }
+@media (max-width: 620px) { #stage { margin: 8px 6px; } footer h1 { width: 100%; } }
+@media (max-width: 420px) { #pad { grid-template: repeat(3, 48px) / repeat(3, 46px); } }
+@media (max-height: 470px) { footer h1, footer p { display: none; } footer { padding-bottom: 6px; justify-content: flex-end; } #stage { margin: 6px; } }
+@media (max-height: 470px) and (pointer: coarse) { body { grid-template-rows: 1fr; } #stage { margin: 4px 170px; } footer { position: fixed; inset: auto 0 0; pointer-events: none; } footer button { pointer-events: auto; } footer > button { min-height: 36px; padding: 0 8px; font-size: 14px; } #acts { flex-direction: column; } #pad { grid-template: repeat(3, 46px) / repeat(3, 46px); } footer { gap: 6px 8px; } #tv { display: none; } }
+</style>
+</head>
+<body>
+<main id="stage"><div id="frame"><canvas id="game" width="768" height="672" tabindex="0" aria-label="Pichangueros, una tanda de penales. Se juega con las flechas, la barra espaciadora y la tecla C."></canvas></div></main>
+<footer>
+  <div id="touch"><div id="pad"><button type="button" data-k="ul" aria-label="Arriba a la izquierda"><span>&#9650;</span></button><button type="button" data-k="u" aria-label="Arriba"><span>&#9650;</span></button><button type="button" data-k="ur" aria-label="Arriba a la derecha"><span>&#9650;</span></button><button type="button" data-k="l" aria-label="Izquierda"><span>&#9650;</span></button><button type="button" data-k="r" aria-label="Derecha"><span>&#9650;</span></button><button type="button" data-k="dl" aria-label="Abajo a la izquierda"><span>&#9650;</span></button><button type="button" data-k="d" aria-label="Abajo"><span>&#9650;</span></button><button type="button" data-k="dr" aria-label="Abajo a la derecha"><span>&#9650;</span></button></div><div id="acts"><button id="curve" type="button" data-k="x" aria-pressed="false">Efecto</button><button id="kick" type="button" data-k="a">Patear</button></div></div>
+  <h1>Pichangueros</h1>
+  <p>Flechas: apuntar y moverte. Espacio: patear o volar. C: poner o quitar el efecto.</p>
+  <button id="pause" type="button">Pausa</button><button id="mute" type="button">Silencio</button><button id="tv" type="button">Tele antigua</button>
+</footer>
+<script src="js/gfx.js"></script>
+<script src="js/sprites.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/comic.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
