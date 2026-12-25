@@ -306,7 +306,7 @@ function* main() {
 }
 
 /* ---------- running ---------- */
-Snd.hush = s => { if (!Snd.ctx) return; const g = Snd.music.gain, t = Snd.ctx.currentTime; g.cancelScheduledValues(t); g.setTargetAtTime(.0001, t, .04); g.setTargetAtTime(.62, t + s, .25); };
+Snd.hush = s => { if (!Snd.ctx) return; const g = Snd.music.gain, t = Snd.ctx.currentTime; g.cancelScheduledValues(t); g.setTargetAtTime(.0001, t, .04); g.setTargetAtTime(Snd.vol, t + s, .25); };
 let script = main(), paused = false, acc = 0, last = 0;
 const cv = document.getElementById('game'), g2 = cv.getContext('2d'), small = document.createElement('canvas'); small.width = W; small.height = H;
 const sg = small.getContext('2d'), img = sg.createImageData(W, H), img32 = new Uint32Array(img.data.buffer);
